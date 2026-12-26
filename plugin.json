@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "kurzly",
+  "displayName": "Kurzly",
+  "version": "1.0.0",
+  "description": "Organize case evidence, review timelines, and draft cited lawyer consultation briefs via scoped OAuth MCP.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "List my Kurzly cases and show me the overview for my active matter",
+    "Search my Kurzly case evidence for \"security deposit\" and show the exact cited excerpt",
+    "Draft a cited case summary for my Kurzly case using the evidence we reviewed"
+  ],
+  "author": {
+    "name": "LegAI Assistant, Inc.",
+    "url": "https://kurzly.net"
+  },
+  "homepage": "https://kurzly.net/mcp",
+  "repository": "https://github.com/lukiyh12/kurzly-plugin",
+  "license": "MIT",
+  "keywords": ["legal-prep", "evidence", "timeline", "case-workspace", "productivity"]
+}

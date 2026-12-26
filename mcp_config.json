@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "kurzly": {
+      "serverUrl": "https://kurzly.net/api/mcp"
+    }
+  }
+}
