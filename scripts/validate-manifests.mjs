@@ -27,7 +27,7 @@ const credentials = [
   /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----/,
   /\b(?:github_pat_|gh[pousr]_|xox[baprs]-|sk-(?:proj-)?|AIza|(?:AKIA|ASIA))[a-z0-9_-]{16,}\b/i,
   /\beyJ[a-z0-9_-]+\.[a-z0-9_-]+\.[a-z0-9_-]+\b/i,
-  /\bBearer[ \t]+[a-z0-9._~+/-]{8,}={0,2}(?![a-z0-9._~+/=$-])/i,
+  /\bBearer[ \t]+(?=[a-z0-9._~+/-]*[0-9._~+/-])[a-z0-9._~+/-]{8,}={0,2}(?![a-z0-9._~+/=$-])/i,
   /\bAuthorization[ \t]*:[ \t]*Basic[ \t]+[a-z0-9+/]+=*/i,
   /\bhttps?:\/\/[^/\s@]+:[^/\s@]+@/i,
   /[?&](?:access_token|api_key|client_secret|token|password)=[^&#\s]+/i,
