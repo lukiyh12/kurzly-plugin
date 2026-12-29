@@ -145,8 +145,13 @@ function readSkillFrontmatter(text) {
   const frontmatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];
   if (frontmatter === undefined) return;
   const fields = new Map();
+  let allowsContinuation = false;
   for (const line of frontmatter.split(/\r?\n/)) {
-    if (/^ /.test(line) || /^\s*(?:#.*)?$/.test(line)) continue;
+    if (/^\s*(?:#.*)?$/.test(line)) continue;
+    if (/^ /.test(line)) {
+      if (!allowsContinuation) return;
+      continue;
+    }
     const field = line.match(/^([a-z][a-z0-9_-]*):(?:[ \t]+(.*)|$)/i);
     if (!field || fields.has(field[1])) return;
     const [, key, value = ''] = field;
@@ -155,6 +160,7 @@ function readSkillFrontmatter(text) {
     const block = /^[>|](?:[+-][1-9]?|[1-9][+-]?)?$/.test(plain);
     if (!quoted && !block && (/^["'|>]/.test(plain) || /:(?:[ \t]|$)/.test(plain))) return;
     fields.set(key, quoted ? (quoted[1] ?? quoted[2]) : plain);
+    allowsContinuation = block || plain === '';
   }
   return fields;
 }
